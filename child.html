@@ -1,0 +1,758 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CarePlus – Old Age & Child Care Management Platform</title>
+
+  <!-- Bootstrap 5 & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --cp-primary:#5b8def;
+      --cp-secondary:#4cc9f0;
+      --cp-muted:#f6f8fc;
+      --cp-dark:#1f2a44;
+    }
+    body{background:#fff; color:#2b2b2b;}
+    .navbar{backdrop-filter: saturate(180%) blur(10px);}
+    .hero{
+      background: linear-gradient(120deg, rgba(91,141,239,.15), rgba(76,201,240,.15)),
+                  url('https://picsum.photos/seed/careplus-hero/1600/900') center/cover no-repeat;
+      min-height: 68vh;
+      display:flex; align-items:center;
+    }
+    .glass {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(255,255,255,0.6);
+      backdrop-filter: blur(6px);
+      border-radius: 1.25rem;
+    }
+    .shadow-soft{ box-shadow: 0 10px 30px rgba(0,0,0,.08); }
+    .badge-soft{ background: var(--cp-muted); color: var(--cp-dark); }
+    .section-title .mark{
+      background: linear-gradient(90deg, #e8f0ff 0%, #e9fcff 100%);
+      padding: 0 .5rem; border-radius:.5rem;
+    }
+    .stat-card{border:0; border-radius:1.25rem;}
+    .stat-card .display-6{color: var(--cp-primary);}
+    .caret {
+      border-radius: 1.25rem;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .caret:hover{ transform: translateY(-4px); box-shadow:0 12px 26px rgba(0,0,0,.12);}
+    .tag{font-size:.8rem; padding:.25rem .5rem; border-radius:2rem; background:#eef3ff;}
+    .table thead th{background:#f7f9fe;}
+    .form-section{background:#f9fbff; border-radius:1rem;}
+    footer{background:#0f172a;}
+    .required:after{content:" *"; color:#d63384;}
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white sticky-top border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold text-primary" href="#">
+        <i class="bi bi-heart-pulse-fill me-1"></i>CarePlus
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div id="nav" class="collapse navbar-collapse">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#caregivers">Caregivers</a></li>
+          <li class="nav-item"><a class="nav-link" href="#appointments">Appointments</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="d-flex ms-lg-3 gap-2">
+          <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#registerModal"><i class="bi bi-person-plus"></i> Register</button>
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookModal"><i class="bi bi-calendar-plus"></i> Book Care</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="container">
+      <div class="row justify-content-start">
+        <div class="col-lg-7">
+          <div class="p-4 p-md-5 glass shadow-soft">
+            <span class="badge text-bg-light border mb-2"><i class="bi bi-stars me-1"></i> Compassion • Safety • Trust</span>
+            <h1 class="display-5 fw-bold mt-2">Holistic <span class="text-primary">Old Age</span> & <span class="text-primary">Child Care</span>—Managed in One Place.</h1>
+            <p class="lead mt-3">Book caregivers, track schedules, maintain care notes, and keep families in sync—anytime, anywhere.</p>
+            <div class="d-flex gap-2 mt-3">
+              <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#bookModal">Book an Appointment</button>
+              <a href="#demo" class="btn btn-outline-primary btn-lg">Live Demo</a>
+            </div>
+            <div class="d-flex gap-4 mt-4">
+              <div><div class="h5 mb-0" id="counterClients">0</div><small>Active Families</small></div>
+              <div><div class="h5 mb-0" id="counterVisits">0</div><small>Monthly Visits</small></div>
+              <div><div class="h5 mb-0" id="counterCaregivers">0</div><small>Caregivers</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Quick Stats -->
+  <section id="demo" class="py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4"><div class="card stat-card caret">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="display-6 me-3"><i class="bi bi-shield-check"></i></div>
+              <div>
+                <h5 class="card-title mb-1">Verified Care</h5>
+                <p class="mb-0 text-muted">Background checks + certifications on file.</p>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <div class="col-md-4"><div class="card stat-card caret">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="display-6 me-3"><i class="bi bi-clock-history"></i></div>
+              <div>
+                <h5 class="card-title mb-1">Flexible Scheduling</h5>
+                <p class="mb-0 text-muted">Hourly, overnight & recurring bookings.</p>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <div class="col-md-4"><div class="card stat-card caret">
+          <div class="card-body">
+            <div class="d-flex align-items-center">
+              <div class="display-6 me-3"><i class="bi bi-clipboard2-heart"></i></div>
+              <div>
+                <h5 class="card-title mb-1">Care Notes</h5>
+                <p class="mb-0 text-muted">Daily updates and medication logs.</p>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-5 bg-light">
+    <div class="container">
+      <div class="section-title text-center mb-4">
+        <h2 class="fw-bold">Our <span class="mark">Services</span></h2>
+        <p class="text-muted">Specialized care for seniors and children, delivered at home.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card caret shadow-soft">
+            <img src="https://picsum.photos/seed/eldercare/900/600" class="card-img-top" alt="Elder Care">
+            <div class="card-body">
+              <h5 class="card-title">Elder Care</h5>
+              <p class="card-text">Medication reminders, mobility support, companionship, vitals tracking, and nutrition monitoring.</p>
+              <div class="d-flex gap-2">
+                <span class="tag"><i class="bi bi-capsule me-1"></i>Meds</span>
+                <span class="tag"><i class="bi bi-activity me-1"></i>Vitals</span>
+                <span class="tag"><i class="bi bi-bag-heart me-1"></i>Companionship</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card caret shadow-soft">
+            <img src="https://picsum.photos/seed/childcare/900/600" class="card-img-top" alt="Child Care">
+            <div class="card-body">
+              <h5 class="card-title">Child Care</h5>
+              <p class="card-text">Babysitting, tutoring, meal prep, playtime activities, and school pickup/drop scheduling.</p>
+              <div class="d-flex gap-2">
+                <span class="tag"><i class="bi bi-pencil-square me-1"></i>Tutoring</span>
+                <span class="tag"><i class="bi bi-egg-fried me-1"></i>Meals</span>
+                <span class="tag"><i class="bi bi-truck me-1"></i>Pickup/Drop</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Caregivers -->
+  <section id="caregivers" class="py-5">
+    <div class="container">
+      <div class="section-title text-center mb-4">
+        <h2 class="fw-bold">Meet Our <span class="mark">Caregivers</span></h2>
+        <p class="text-muted">Filter by specialization and add your own caregivers.</p>
+      </div>
+
+      <!-- Controls -->
+      <div class="row align-items-end g-3 mb-3">
+        <div class="col-md-3">
+          <label class="form-label">Filter by Type</label>
+          <select id="filterType" class="form-select">
+            <option value="all" selected>All</option>
+            <option value="elder">Elder Care</option>
+            <option value="child">Child Care</option>
+          </select>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label">Search by Name/Skill</label>
+          <input id="searchCaregiver" class="form-control" placeholder="e.g., CPR, Nursing, Tutor, Anitha...">
+        </div>
+        <div class="col-md-4 text-md-end">
+          <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#caregiverModal"><i class="bi bi-person-badge"></i> Add Caregiver</button>
+        </div>
+      </div>
+
+      <!-- Grid -->
+      <div id="caregiverGrid" class="row g-4"></div>
+    </div>
+  </section>
+
+  <!-- Appointments -->
+  <section id="appointments" class="py-5 bg-light">
+    <div class="container">
+      <div class="section-title text-center mb-4">
+        <h2 class="fw-bold">Manage <span class="mark">Appointments</span></h2>
+        <p class="text-muted">Add, view, search and delete bookings. Data is saved in your browser.</p>
+      </div>
+
+      <div class="row g-3 align-items-end mb-3">
+        <div class="col-md-3">
+          <label class="form-label">Filter Service</label>
+          <select id="filterService" class="form-select">
+            <option value="all" selected>All</option>
+            <option value="Elder Care">Elder Care</option>
+            <option value="Child Care">Child Care</option>
+          </select>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label">Search by Name</label>
+          <input id="searchAppointment" class="form-control" placeholder="Family/Care Receiver Name">
+        </div>
+        <div class="col-md-4 text-md-end">
+          <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookModal"><i class="bi bi-calendar-plus"></i> New Appointment</button>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Service</th>
+              <th>Care Receiver</th>
+              <th>Date</th>
+              <th>Time</th>
+              <th>Assigned Caregiver</th>
+              <th>Notes</th>
+              <th class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appointmentBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-5">
+    <div class="container">
+      <div class="section-title text-center mb-4">
+        <h2 class="fw-bold">Simple <span class="mark">Pricing</span></h2>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card h-100 text-center caret">
+            <div class="card-body">
+              <h5 class="card-title">Basic</h5>
+              <h2 class="fw-bold">₹499<span class="fs-6 text-muted">/visit</span></h2>
+              <ul class="list-unstyled mt-3">
+                <li><i class="bi bi-check2"></i> 2 hours visit</li>
+                <li><i class="bi bi-check2"></i> Care notes</li>
+                <li><i class="bi bi-check2"></i> Chat support</li>
+              </ul>
+              <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#bookModal">Choose</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 text-center border-primary caret shadow-soft">
+            <div class="card-body">
+              <span class="badge bg-primary mb-2">Popular</span>
+              <h5 class="card-title">Standard</h5>
+              <h2 class="fw-bold">₹1,299<span class="fs-6 text-muted">/day</span></h2>
+              <ul class="list-unstyled mt-3">
+                <li><i class="bi bi-check2"></i> 8 hours/day</li>
+                <li><i class="bi bi-check2"></i> Medication & meals</li>
+                <li><i class="bi bi-check2"></i> Priority support</li>
+              </ul>
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#bookModal">Choose</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card h-100 text-center caret">
+            <div class="card-body">
+              <h5 class="card-title">Premium</h5>
+              <h2 class="fw-bold">₹2,499<span class="fs-6 text-muted">/day</span></h2>
+              <ul class="list-unstyled mt-3">
+                <li><i class="bi bi-check2"></i> 12 hours/day</li>
+                <li><i class="bi bi-check2"></i> Vitals tracking</li>
+                <li><i class="bi bi-check2"></i> Dedicated caregiver</li>
+              </ul>
+              <button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#bookModal">Choose</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-5 bg-light">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="section-title mb-3">
+            <h2 class="fw-bold">Get in <span class="mark">Touch</span></h2>
+          </div>
+          <form class="form-section p-3 p-md-4 shadow-soft">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label required">Name</label>
+                <input class="form-control" placeholder="Your Name">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label required">Phone</label>
+                <input class="form-control" placeholder="+91 90000 00000">
+              </div>
+              <div class="col-12">
+                <label class="form-label required">Message</label>
+                <textarea class="form-control" rows="4" placeholder="Tell us about your care needs"></textarea>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary mt-3" onclick="showToast('Thanks! We will contact you soon.')">Send Message</button>
+          </form>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="p-3 p-md-4 h-100 glass shadow-soft">
+            <h5 class="mb-3"><i class="bi bi-geo-alt"></i> Chennai HQ</h5>
+            <p class="mb-1">123 Care Street, Anna Nagar, Chennai, TN</p>
+            <p class="mb-1">support@careplus.example</p>
+            <p class="mb-3">Mon–Sat: 8:00 AM – 8:00 PM</p>
+            <img src="https://picsum.photos/seed/map/900/400" class="img-fluid rounded" alt="Map">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 text-white">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <div>© <span id="year"></span> CarePlus. All rights reserved.</div>
+      <div class="small text-secondary">Built with Bootstrap 5 • Demo app (localStorage only)</div>
+    </div>
+  </footer>
+
+  <!-- Register Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="registerForm">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="bi bi-person-plus me-1"></i> Family Registration</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label required">Full Name</label>
+                <input name="name" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label required">Phone</label>
+                <input name="phone" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Care Type</label>
+                <select name="type" class="form-select">
+                  <option>Elder Care</option>
+                  <option>Child Care</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">City</label>
+                <input name="city" class="form-control" placeholder="Chennai">
+              </div>
+              <div class="col-12">
+                <label class="form-label">Notes</label>
+                <textarea name="notes" class="form-control" rows="3" placeholder="Any special needs or timing"></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal" type="button">Close</button>
+            <button class="btn btn-primary" type="submit">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Book Modal -->
+  <div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+      <div class="modal-content">
+        <form id="appointmentForm">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="bi bi-calendar-plus me-1"></i> New Appointment</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label required">Service</label>
+                <select name="service" class="form-select" required>
+                  <option value="Elder Care">Elder Care</option>
+                  <option value="Child Care">Child Care</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label required">Date</label>
+                <input name="date" type="date" class="form-control" required>
+              </div>
+              <div class="col-md-4">
+                <label class="form-label required">Time</label>
+                <input name="time" type="time" class="form-control" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label required">Care Receiver Name</label>
+                <input name="receiver" class="form-control" placeholder="e.g., Mr. Ramesh / Baby Aadhya" required>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Assign Caregiver</label>
+                <select name="caregiver" class="form-select" id="assignCaregiver"></select>
+              </div>
+              <div class="col-12">
+                <label class="form-label">Notes</label>
+                <textarea name="notes" class="form-control" rows="3" placeholder="Medication, allergies, pickup timings..."></textarea>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal" type="button">Close</button>
+            <button class="btn btn-primary" type="submit">Save Appointment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Caregiver Modal -->
+  <div class="modal fade" id="caregiverModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="caregiverForm">
+          <div class="modal-header">
+            <h5 class="modal-title"><i class="bi bi-person-badge me-1"></i> Add Caregiver</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label required">Name</label>
+              <input name="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label required">Type</label>
+              <select name="type" class="form-select" required>
+                <option value="elder">Elder Care</option>
+                <option value="child">Child Care</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Skills (comma separated)</label>
+              <input name="skills" class="form-control" placeholder="CPR, Nursing, Tutor">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Photo URL (optional)</label>
+              <input name="photo" class="form-control" placeholder="https://picsum.photos/seed/user/300/300">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" data-bs-dismiss="modal" type="button">Close</button>
+            <button class="btn btn-primary" type="submit">Save Caregiver</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080">
+    <div id="liveToast" class="toast align-items-center text-bg-success border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body" id="toastMsg">Saved!</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ------------------- Utilities -------------------
+    const $ = (sel, ctx=document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+    const toastEl = $('#liveToast');
+    const toast = new bootstrap.Toast(toastEl);
+
+    const showToast = (msg='Saved!') => {
+      $('#toastMsg').textContent = msg;
+      toast.show();
+    };
+
+    const storage = {
+      get(key, fallback){ try { return JSON.parse(localStorage.getItem(key)) ?? fallback } catch { return fallback } },
+      set(key, val){ localStorage.setItem(key, JSON.stringify(val)); }
+    };
+
+    // ------------------- Seed Data -------------------
+    const seedCaregivers = [
+      { id: crypto.randomUUID(), name: "Anitha S", type:"elder", skills:["Nursing","Vitals","CPR"], photo:"https://picsum.photos/seed/cg1/300/300" },
+      { id: crypto.randomUUID(), name: "Joseph K", type:"child", skills:["Tutor","First Aid","Meals"], photo:"https://picsum.photos/seed/cg2/300/300" },
+      { id: crypto.randomUUID(), name: "Lakshmi V", type:"elder", skills:["Medication","Mobility"], photo:"https://picsum.photos/seed/cg3/300/300" },
+      { id: crypto.randomUUID(), name: "Rahul D", type:"child", skills:["Play Coach","Pickup/Drop"], photo:"https://picsum.photos/seed/cg4/300/300" }
+    ];
+
+    const CG_KEY = 'careplus_caregivers';
+    const APPT_KEY = 'careplus_appointments';
+
+    if(!storage.get(CG_KEY, null)){ storage.set(CG_KEY, seedCaregivers); }
+    if(!storage.get(APPT_KEY, null)){ storage.set(APPT_KEY, []); }
+
+    // ------------------- Counters -------------------
+    const animateCount = (el, to, dur=1200) => {
+      const start = performance.now();
+      const from = 0;
+      const step = (now) => {
+        const p = Math.min(1, (now - start)/dur);
+        el.textContent = Math.floor(from + (to - from)*p);
+        if(p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    // ------------------- Caregivers UI -------------------
+    function renderCaregivers(){
+      const list = storage.get(CG_KEY, []);
+      const type = $('#filterType').value;
+      const q = $('#searchCaregiver').value.toLowerCase().trim();
+
+      const filtered = list.filter(cg => {
+        const okType = (type === 'all') || (cg.type === type);
+        const okSearch = !q || cg.name.toLowerCase().includes(q) || cg.skills.join(',').toLowerCase().includes(q);
+        return okType && okSearch;
+      });
+
+      const grid = $('#caregiverGrid');
+      grid.innerHTML = '';
+
+      if(filtered.length === 0){
+        grid.innerHTML = '<div class="col-12 text-center text-muted">No caregivers found.</div>';
+        return;
+      }
+
+      filtered.forEach(cg => {
+        const col = document.createElement('div');
+        col.className = 'col-md-6 col-lg-3';
+        col.innerHTML = `
+          <div class="card h-100 caret shadow-soft">
+            <img src="${cg.photo || 'https://picsum.photos/seed/user/300/300'}" class="card-img-top" alt="${cg.name}">
+            <div class="card-body">
+              <h6 class="card-title mb-1">${cg.name}</h6>
+              <span class="badge ${cg.type==='elder'?'text-bg-primary':'text-bg-info'} mb-2">${cg.type==='elder'?'Elder Care':'Child Care'}</span>
+              <div class="small text-muted">${cg.skills.map(s=>`<span class="tag me-1 mb-1 d-inline-block">${s}</span>`).join('')}</div>
+            </div>
+            <div class="card-footer bg-white border-0">
+              <div class="d-flex justify-content-between">
+                <button class="btn btn-sm btn-outline-primary" onclick='assignCaregiver("${cg.id}")'><i class="bi bi-hand-thumbs-up"></i> Assign</button>
+                <button class="btn btn-sm btn-outline-danger" onclick='removeCaregiver("${cg.id}")'><i class="bi bi-trash"></i></button>
+              </div>
+            </div>
+          </div>`;
+        grid.appendChild(col);
+      });
+
+      // Update count
+      $('#counterCaregivers').textContent = list.length;
+      populateCaregiverSelect();
+    }
+
+    function populateCaregiverSelect(){
+      const list = storage.get(CG_KEY, []);
+      const sel = $('#assignCaregiver');
+      sel.innerHTML = '<option value="">(Optional) Auto-assign later</option>' +
+        list.map(cg => `<option value="${cg.id}">${cg.name} — ${cg.type==='elder'?'Elder':'Child'}</option>`).join('');
+    }
+
+    function assignCaregiver(id){
+      const sel = $('#assignCaregiver');
+      sel.value = id;
+      showToast('Caregiver selected for next appointment.');
+      // scroll to appointment modal if open needed
+    }
+
+    function removeCaregiver(id){
+      const ok = confirm('Remove this caregiver?');
+      if(!ok) return;
+      const list = storage.get(CG_KEY, []);
+      storage.set(CG_KEY, list.filter(cg => cg.id !== id));
+      renderCaregivers();
+      showToast('Caregiver removed.');
+    }
+
+    // Add caregiver
+    $('#caregiverForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const item = {
+        id: crypto.randomUUID(),
+        name: fd.get('name').trim(),
+        type: fd.get('type'),
+        skills: (fd.get('skills') || '').split(',').map(s=>s.trim()).filter(Boolean),
+        photo: fd.get('photo').trim()
+      };
+      const list = storage.get(CG_KEY, []);
+      list.push(item);
+      storage.set(CG_KEY, list);
+      e.target.reset();
+      bootstrap.Modal.getInstance($('#caregiverModal')).hide();
+      renderCaregivers();
+      showToast('Caregiver added.');
+    });
+
+    // ------------------- Appointments UI -------------------
+    function renderAppointments(){
+      const list = storage.get(APPT_KEY, []);
+      const svc = $('#filterService').value;
+      const q = $('#searchAppointment').value.toLowerCase().trim();
+
+      const filtered = list.filter(a => {
+        const okSvc = (svc === 'all') || (a.service === svc);
+        const okSearch = !q || a.receiver.toLowerCase().includes(q);
+        return okSvc && okSearch;
+      });
+
+      const body = $('#appointmentBody');
+      body.innerHTML = '';
+      if(filtered.length === 0){
+        body.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No appointments yet.</td></tr>';
+      } else {
+        filtered.forEach((a, i) => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td>${i+1}</td>
+            <td>${a.service}</td>
+            <td>${a.receiver}</td>
+            <td>${a.date}</td>
+            <td>${a.time}</td>
+            <td>${a.caregiverName || '-'}</td>
+            <td>${a.notes || ''}</td>
+            <td class="text-end">
+              <button class="btn btn-sm btn-outline-danger" onclick='deleteAppointment("${a.id}")'><i class="bi bi-trash"></i></button>
+            </td>`;
+          body.appendChild(tr);
+        });
+      }
+
+      // Update some counters
+      const visits = filtered.length;
+      $('#counterVisits').textContent = Math.max(visits, storage.get(APPT_KEY, []).length);
+      $('#counterClients').textContent = Math.max(20, Math.floor((storage.get(APPT_KEY, []).length)/2)+20);
+    }
+
+    function deleteAppointment(id){
+      const ok = confirm('Delete this appointment?');
+      if(!ok) return;
+      const list = storage.get(APPT_KEY, []);
+      storage.set(APPT_KEY, list.filter(a => a.id !== id));
+      renderAppointments();
+      showToast('Appointment deleted.');
+    }
+
+    // Add appointment
+    $('#appointmentForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const cgId = fd.get('caregiver');
+      const cg = storage.get(CG_KEY, []).find(c => c.id === cgId);
+      const item = {
+        id: crypto.randomUUID(),
+        service: fd.get('service'),
+        date: fd.get('date'),
+        time: fd.get('time'),
+        receiver: fd.get('receiver').trim(),
+        caregiver: cgId || '',
+        caregiverName: cg ? cg.name : '',
+        notes: fd.get('notes').trim()
+      };
+      if(!item.date || !item.time || !item.receiver){
+        alert('Please fill required fields.');
+        return;
+      }
+      const list = storage.get(APPT_KEY, []);
+      list.push(item);
+      storage.set(APPT_KEY, list);
+      e.target.reset();
+      bootstrap.Modal.getInstance($('#bookModal')).hide();
+      renderAppointments();
+      showToast('Appointment saved.');
+    });
+
+    // Register form (demo only)
+    $('#registerForm').addEventListener('submit', e => {
+      e.preventDefault();
+      bootstrap.Modal.getInstance($('#registerModal')).hide();
+      e.target.reset();
+      showToast('Registration submitted. Our team will reach out!');
+    });
+
+    // ------------------- Filters & Search -------------------
+    $('#filterType').addEventListener('change', renderCaregivers);
+    $('#searchCaregiver').addEventListener('input', renderCaregivers);
+    $('#filterService').addEventListener('change', renderAppointments);
+    $('#searchAppointment').addEventListener('input', renderAppointments);
+
+    // ------------------- Init -------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      // year
+      $('#year').textContent = new Date().getFullYear();
+
+      // counters
+      animateCount($('#counterClients'), 28);
+      animateCount($('#counterVisits'), 46);
+      animateCount($('#counterCaregivers'), storage.get(CG_KEY, []).length);
+
+      // initial render
+      renderCaregivers();
+      renderAppointments();
+      populateCaregiverSelect();
+    });
+  </script>
+</body>
+</html>
